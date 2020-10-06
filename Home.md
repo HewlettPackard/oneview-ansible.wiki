@@ -15,6 +15,47 @@ Refer to
 
 ***
 
+# Setup & Installation
+
+To run the Ansible modules provided in this project, you may run a containerized version or perform a full installation. 
+
+**To use containerized version, you should execute the following steps:**
+
+The containerized version of the `oneview-ansible` modules is available in the [Docker Store](https://store.docker.com/community/images/hewlettpackardenterprise/hpe-oneview-sdk-for-ansible). 
+
+The Docker Store image `tag` consist of two sections: `<sdk_version-OV_version>`
+ ```bash
+
+#Download and store a local copy of  hpe-oneview-sdk-for-ansible and
+# use it as a Docker image.
+$ docker pull hewlettpackardenterprise/hpe-oneview-sdk-for-ansible:v5.8.0-OV5.4
+
+# Run docker commands using the below command and this will in turn create
+# a sh session where you can create files, issue commands and execute playbooks
+$ docker run -it hewlettpackardenterprise/hpe-oneview-sdk-for-ansible:v5.8.0-OV5.4 /bin/sh
+```
+There is also a [how-to guide](https://github.com/HewlettPackard/oneview-ansible-samples/blob/master/oneview-ansible-in-container/oneview-ansible-in-container.md) with instructions on how to use the container without creating a sh session.
+
+**To perform a full installation, you should execute the following steps:**
+
+### 1. Clone the repository
+
+Run:
+
+```bash
+$ git clone https://github.com/HewlettPackard/oneview-ansible.git
+```
+
+### 2. Install dependency packages
+
+Run pip command from the cloned directory:
+    
+  ```bash
+  pip install -r requirements.txt
+  ```
+
+***
+
 # Configuration
 
 ### 1. Configure the ANSIBLE_LIBRARY environmental variable
