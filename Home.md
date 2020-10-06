@@ -15,6 +15,199 @@ Refer to
 
 ***
 
+### 3. Configure the ANSIBLE_LIBRARY environmental variable
+
+Set the environment variables `ANSIBLE_LIBRARY` and `ANSIBLE_MODULE_UTILS`, specifying the `library` full path from the cloned project:
+
+```bash
+$ export ANSIBLE_LIBRARY=/path/to/oneview-ansible/library
+$ export ANSIBLE_MODULE_UTILS=/path/to/oneview-ansible/library/module_utils/
+```
+
+### 4. OneViewClient Configuration
+
+#### Using a JSON Configuration File
+
+To use the Ansible OneView modules, you can store the configuration on a JSON file. This file is used to define the
+settings, which will be used on the OneView appliance connection, like hostname, username, and password. Here's an
+example:
+
+```json
+{
+  "ip": "172.25.105.12",
+  "credentials": {
+    "userName": "Administrator",
+    "authLoginDomain": "",
+    "password": "secret123"
+  },
+  "api_version": 2000
+}
+```
+
+The `api_version` specifies the version of the Rest API to invoke. When not defined, it will use `600` as the
+default value.
+
+If your environment requires a proxy, define the proxy properties in the JSON file using the following syntax:
+
+```json
+  "proxy": "<proxy_host>:<proxy_port>"
+```
+
+:lock: Tip: Check the file permissions since the password is stored in clear-text.
+
+The configuration file path must be provided for all of the playbooks `config` arguments. For example:
+
+```yml
+- name: Gather facts about the FCoE Network with name 'FCoE Network Test'
+  oneview_fcoe_network_facts:
+    config: "/path/to/config.json"
+    name: "FCoE Network Test"
+```
+
+#### Environment Variables
+
+If you prefer, the configuration can also be stored in environment variables.
+
+```bash
+# Required
+export ONEVIEWSDK_IP='172.25.105.12'
+export ONEVIEWSDK_USERNAME='Administrator'
+export ONEVIEWSDK_PASSWORD='secret123'
+
+# Optional
+export ONEVIEWSDK_API_VERSION='2000'
+export ONEVIEWSDK_AUTH_LOGIN_DOMAIN='authdomain'
+export ONEVIEWSDK_PROXY='<proxy_host>:<proxy_port>'
+```
+
+:lock: Tip: Make sure no unauthorised person has access to the environment variables, since the password is stored in clear-text.
+
+In this case, you shouldn't provide the `config` argument. For example:
+
+```yml
+- name: Gather facts about the FCoE Network with name 'FCoE Network Test'
+  oneview_fcoe_network_facts:
+    name: "FCoE Network Test"
+```
+
+Once you have defined the environment variables, you can run the plays.
+
+#### Parameters in the playbook
+
+The third way to pass in your HPE OneView credentials to your tasks is through explicit specification on the task.
+
+This option allows the parameters `hostname`, `username`, `password`, `api_version` and `image_streamer_hostname` to be passed directly inside your task.
+
+```yaml
+- name: Create a Fibre Channel Network
+  oneview_fc_network:
+    hostname: 172.16.101.48
+    username: administrator
+    password: my_password
+    api_version: 2000
+    state: present
+    data:
+      name: "{{ network_name }}"
+      fabricType: 'FabricAttach'
+      linkStabilityTime: '30'
+      autoLoginRedistribution: true
+  no_log: true
+  delegate_to: localhost
+```
+
+Setting `no_log: true` is highly recommended in this case, as the credentials are otherwise returned in the log after task completion.
+
+#### Storing credentials using Ansible Vault.
+
+If you prefer, the credential of the user can be stored in encrypted format.
+
+1. Create a oneview_config.yml file.
+2. Run below commands to encrypt your username and password for oneview. 
+
+   `ansible-vault encrypt_string 'secret123' --name ONEVIEWSDK_PASSWORD`
+
+Note: This password will be used to run the playbook.
+
+3. Paste the encrypted password along with the configuration in oneview_config.yml file.
+
+```yaml
+# Required
+ip: 172.168.1.1
+api_version:2000
+username: Administrator
+password: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          37646435306637633461376438653439323666383934353234333934616363313164636637376536
+          3239356538653537643734626265366662623863323661350a613834313562303635343931356139
+          35343863313563363830356638343339373138316539613636336532333065366133386662333833
+          6663363236663031340a636562646634323136353737373539326434626137353837333530376665
+          3835
+```
+
+4. Update the oneview_config.yml as vars_file in playbook for example:
+
+```yaml
+- vars_file:
+  - oneview_config.yml
+- name: Create a Fibre Channel Network
+  oneview_fc_network:
+    hostname: "{{ ip }}"
+    username: "{{ username }}"
+    password: "{{ password }}"
+    api_version: "{{ api_version }}"
+    state: present
+    data:
+      name: "Test Network"
+      fabricType: 'FabricAttach'
+      linkStabilityTime: '30'
+      autoLoginRedistribution: true
+  no_log: true
+  delegate_to: localhost
+
+# Optional
+We can encrypt the oneview_config.yml file also, but if you encrypt the file then you shall not encrypt the password inside the encrypted file. 
+```
+🔒 Tip: Make sure no unauthorised person has access to the encrypted variables/files, since the password can be decrypted with the password.
+
+5. Run the playbook with --ask-vault-pass option to get the password prompt to run the playbook.
+```bash   
+ansible-playbook example.yml --ask-vault-pass
+```
+
+Note: Most of the examples provided in this repository uses OneView Credentials in plain text.
+
+### 5. Setting your OneView version
+
+The Ansible modules for HPE OneView support the API endpoints for HPE OneView 4.00, 4.10, 4.20, 5.00, 5.20, 5.30, 5.40
+
+The current `default` HPE OneView version will pick the OneView appliance version.
+
+To use a different API, you must set the API version together with your credentials, either using the JSON configuration:
+
+```json
+"api_version": 2000
+```
+OR using the Environment variable:
+
+```bash
+export ONEVIEWSDK_API_VERSION='2000'
+```
+
+If this property is not specified, it will fall back to the default value.
+
+The API list is as follows:
+
+- HPE OneView 4.00 API version: `600`
+- HPE OneView 4.10 API version: `800`
+- HPE OneView 4.20 API version: `1000`
+- HPE OneView 5.00 API version: `1200`
+- HPE OneView 5.20 API version: `1600`
+- HPE OneView 5.30 API version: `1800`
+- HPE OneView 5.40 API version: `2000`
+
+
+***
+
 # Getting Help - How can I get help & support
 
 Are you running into a road block? Have an issue with unexpected behavior? Feel free to open a new issue on the [issue tracker](https://github.com/HewlettPackard/oneview-python/issues)
