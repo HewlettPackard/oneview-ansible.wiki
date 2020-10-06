@@ -299,6 +299,23 @@ The API list is as follows:
 - HPE OneView 5.30 API version: `1800`
 - HPE OneView 5.40 API version: `2000`
 
+### 4. HPE Synergy Image Streamer
+
+Modules to manage HPE Synergy Image Streamer appliances are also included in this project.
+To use these modules, you must set the Image Streamer IP on the OneViewClient configuration,
+either using the JSON configuration:
+
+```json
+"image_streamer_ip": "100.100.100.100"
+```
+
+OR using the Environment variable:
+
+```bash
+export ONEVIEWSDK_IMAGE_STREAMER_IP='100.100.100.100'
+```
+
+You can find sample playbooks in the [examples](https://github.com/HewlettPackard/oneview-ansible/tree/master/examples) folder. Just look for the playbooks with the ```image_streamer_``` prefix.
 
 ***
 
