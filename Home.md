@@ -8,18 +8,6 @@ The HPE OneView Ansible library provides modules to manage HPE OneView using Ans
 
 You can find the latest supported HPE OneView Ansible SDK [here](https://github.com/HewlettPackard/oneview-ansible/releases/latest)
 
-Refer to 
-* Supported HPE OneView Ansible [APIs Implementation](https://github.com/HewlettPackard/oneview-ansible/blob/master/endpoints-support.md) and 
-* Latest version of the OneView Ansible [SDK documentation](https://hewlettpackard.github.io/oneview-ansible/index.html).
-
-## Requirements
-
- - Ansible >= 2.1
- - Python >= 3.4.2
- - HPE OneView Python SDK
- 
-## Modules
-
 Each OneView resource operation is exposed through an Ansible module. We also provide a specific module to gather facts about the resource.
 
 The detailed documentation for each module is available at: [HPE OneView Ansible Modules Documentation](oneview-ansible.md)
@@ -66,6 +54,8 @@ Sample playbooks and instructions on how to run the modules can be found in the 
 - Examples of bare metal infrastructure setup using HPE OneView and Ansible are available at:
   - [C7000 Environment Setup](https://github.com/HewlettPackard/oneview-ansible/blob/master/examples/c7000_environment_setup.yml)
   - [HPE Synergy Environment Setup](https://github.com/HewlettPackard/oneview-ansible/blob/master/examples/synergy_environment_setup.yml)
+
+Refer to Supported HPE OneView Ansible [APIs Implementation](https://github.com/HewlettPackard/oneview-ansible/blob/master/endpoints-support.md)
 
 ***
 
