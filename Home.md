@@ -4,13 +4,9 @@ Welcome to the oneview-ansible wiki!
 
 HPE OneView makes it simple to deploy and manage today’s complex hybrid cloud infrastructure. HPE OneView can help you transform your data center to software-defined, and it supports HPE’s broad portfolio of servers, storage, and networking solutions, ensuring the simple and automated management of your hybrid infrastructure. Software-defined intelligence enables a template-driven approach for deploying, provisioning, updating, and integrating compute, storage, and networking infrastructure.
 
-The HPE OneView Ansible library provides modules to manage HPE OneView using Ansible playbooks using HPE OneView REST APIs. 
+The HPE OneView Ansible library provides modules to manage HPE OneView using Ansible playbooks using HPE OneView REST APIs. You can find the latest supported HPE OneView Ansible SDK [here](https://github.com/HewlettPackard/oneview-ansible/releases/latest)
 
-You can find the latest supported HPE OneView Ansible SDK [here](https://github.com/HewlettPackard/oneview-ansible/releases/latest)
-
-Each OneView resource operation is exposed through an Ansible module. We also provide a specific module to gather facts about the resource.
-
-The detailed documentation for each module is available at: [HPE OneView Ansible Modules Documentation](oneview-ansible.md)
+Each OneView resource operation is exposed through an Ansible module. We also provide a specific module to gather facts about the resource. The detailed documentation for each module is available at: [HPE OneView Ansible Modules Documentation](oneview-ansible.md)
 
 ### Example of a playbook using Ansible OneView modules
 
