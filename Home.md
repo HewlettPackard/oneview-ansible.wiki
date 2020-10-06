@@ -12,6 +12,60 @@ Refer to
 * Supported HPE OneView Ansible [APIs Implementation](https://github.com/HewlettPackard/oneview-ansible/blob/master/endpoints-support.md) and 
 * Latest version of the OneView Ansible [SDK documentation](https://hewlettpackard.github.io/oneview-ansible/index.html).
 
+## Requirements
+
+ - Ansible >= 2.1
+ - Python >= 3.4.2
+ - HPE OneView Python SDK
+ 
+## Modules
+
+Each OneView resource operation is exposed through an Ansible module. We also provide a specific module to gather facts about the resource.
+
+The detailed documentation for each module is available at: [HPE OneView Ansible Modules Documentation](oneview-ansible.md)
+
+### Example of a playbook using Ansible OneView modules
+
+```yml
+- hosts: all
+  tasks:
+
+    - name: Ensure that the Fibre Channel Network is present with fabricType 'DirectAttach'
+      oneview_fc_network:
+        config: "/path/to/config.json"
+        state: present
+        data:
+          name: 'New FC Network'
+          fabricType: 'DirectAttach'
+
+    - name: Ensure that Fibre Channel Network is absent
+      oneview_fc_network:
+        config: "/path/to/config.json"
+        state: absent
+        data:
+          name: 'New FC Network'
+
+    - name: Gather facts about the FCoE Network with name 'Test FCoE Network Facts'
+      oneview_fcoe_network_facts:
+        config: "/path/to/config.json"
+        name: "Test FCoE Network Facts"
+```
+
+### Examples
+
+Sample playbooks and instructions on how to run the modules can be found in the [`examples`](/examples) directory.
+
+#### End-to-end examples
+
+- An end-to-end DevOps example using HPE OneView for the bare metal server provisioning, HPE ICsp for OS deployment, and Ansible modules for software setup is provided at: [Accelerating DevOps with HPE OneView and Ansible sample](/examples/oneview-web-farm).
+
+- A collection of examples of how to use HPE OneView with HPE Synergy Image Streamer for OS Deployment is available at: [HPE Synergy OS Deployment Sample](https://github.com/HewlettPackard/oneview-ansible/blob/master/examples/synergy_create_server_profile_with_deployment_plan.yml) and [HPE Image Streamer Samples](https://github.com/HewlettPackard/oneview-ansible/blob/master/examples/ImageStreamer)
+
+- An example of how to upload an artifact bundle for HPE Synergy Image Streamer and deploy a blade server in HPE OneView using the OS build plan provided in the artifact bundle is available at: [HPE Synergy + OneView Sample](https://github.com/HewlettPackard/oneview-ansible/blob/master/examples/synergy_image_streamer.yml).
+
+- Examples of bare metal infrastructure setup using HPE OneView and Ansible are available at:
+  - [C7000 Environment Setup](https://github.com/HewlettPackard/oneview-ansible/blob/master/examples/c7000_environment_setup.yml)
+  - [HPE Synergy Environment Setup](https://github.com/HewlettPackard/oneview-ansible/blob/master/examples/synergy_environment_setup.yml)
 
 ***
 
