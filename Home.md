@@ -341,3 +341,7 @@ When creating an issue, recommend providing the following and any additional inf
 > [What *actually* happens after the steps above? Include error output or a link to a gist.]
 
 ***
+
+# License
+
+This project is licensed under the Apache 2.0 license. Please see the [LICENSE](LICENSE) for more information.
