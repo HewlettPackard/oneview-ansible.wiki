@@ -15,7 +15,9 @@ Refer to
 
 ***
 
-### 3. Configure the ANSIBLE_LIBRARY environmental variable
+# Configuration
+
+### 1. Configure the ANSIBLE_LIBRARY environmental variable
 
 Set the environment variables `ANSIBLE_LIBRARY` and `ANSIBLE_MODULE_UTILS`, specifying the `library` full path from the cloned project:
 
@@ -24,7 +26,7 @@ $ export ANSIBLE_LIBRARY=/path/to/oneview-ansible/library
 $ export ANSIBLE_MODULE_UTILS=/path/to/oneview-ansible/library/module_utils/
 ```
 
-### 4. OneViewClient Configuration
+### 2. OneView Client Configuration
 
 #### Using a JSON Configuration File
 
@@ -176,7 +178,7 @@ ansible-playbook example.yml --ask-vault-pass
 
 Note: Most of the examples provided in this repository uses OneView Credentials in plain text.
 
-### 5. Setting your OneView version
+### 3. Setting your OneView version
 
 The Ansible modules for HPE OneView support the API endpoints for HPE OneView 4.00, 4.10, 4.20, 5.00, 5.20, 5.30, 5.40
 
@@ -197,9 +199,6 @@ If this property is not specified, it will fall back to the default value.
 
 The API list is as follows:
 
-- HPE OneView 4.00 API version: `600`
-- HPE OneView 4.10 API version: `800`
-- HPE OneView 4.20 API version: `1000`
 - HPE OneView 5.00 API version: `1200`
 - HPE OneView 5.20 API version: `1600`
 - HPE OneView 5.30 API version: `1800`
