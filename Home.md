@@ -317,7 +317,7 @@ When creating an issue, recommend providing the following and any additional inf
 > - **OneView SDK Version:** [Version of this SDK for which you are encountering the issue]
 > - **OneView Appliance Version:** [Version of the OneView appliance you're interacting with]
 > - **OneView Client API Version:** [API version of your client object]
-> - **Ruby Version:** [Version of Python in your environment]
+> - **Python Version:** [Version of Python in your environment]
 > - **Platform:** [OS distribution and release version]
 > ### Steps to Reproduce
 > [What are the complete steps needed to do in order to reproduce your problem?]
